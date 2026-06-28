@@ -1,0 +1,39 @@
+/* ==========================================================================
+   offside.css
+   Styles specific to the interactive offside drag-and-drop widget.
+   ========================================================================== */
+
+.offside-verdict {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.offside-verdict.is-onside {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+.offside-verdict.is-offside {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+/* The dashed offside line drawn across the pitch */
+.offside-line {
+    stroke: var(--color-accent);
+    stroke-width: 0.5;
+    stroke-dasharray: 2 1.5;
+}
+
+/* The attacker being dragged gets a highlighted ring + grab cursor */
+.pitch-player.draggable circle.player-disc {
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.6));
+}
+.pitch-player.dragging circle.player-disc {
+    stroke: var(--color-accent);
+    stroke-width: 0.8;
+}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}All Rules — Football Rules Academy{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>📖 All Football Rules</h1>
+        <p>Pick a rule to see an animated explanation, an interactive diagram, and a quiz.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="rules-grid" id="rulesGrid">
+            {% for rule in rules %}
+            <a href="{{ url_for('rule_detail', rule_id=rule.id) }}" class="rule-card" data-rule-id="{{ rule.id }}">
+                <span class="rule-card-icon">{{ rule.icon }}</span>
+                <h3>{{ rule.title }}</h3>
+                <p>{{ rule.short }}</p>
+                <span class="rule-card-link">Learn more →</span>
+                <!-- This checkmark badge is toggled on by main.js once the
+                     visitor has completed this rule's quiz (tracked via
+                     localStorage), so progress is remembered across visits. -->
+                <span class="completed-badge" data-completed-badge>✓ Completed</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

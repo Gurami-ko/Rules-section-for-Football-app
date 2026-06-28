@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — Football Rules Academy{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="text-align:center; padding: 60px 0;">
+        <h1>🟥 404</h1>
+        <p>Whistle! That page doesn't exist.</p>
+        <a href="{{ url_for('rules_list') }}" class="btn btn-primary">Back to All Rules</a>
+    </div>
+</section>
+{% endblock %}

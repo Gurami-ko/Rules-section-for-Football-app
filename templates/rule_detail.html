@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}{{ rule.title }} — Football Rules Academy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rules.css') }}">
+{% if rule.id == 'offside' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/offside.css') }}">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header rule-header">
+    <div class="container">
+        <a href="{{ url_for('rules_list') }}" class="breadcrumb">← All Rules</a>
+        <h1><span class="rule-header-icon">{{ rule.icon }}</span> {{ rule.title }}</h1>
+        <p>{{ rule.short }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container rule-layout">
+
+        <!-- ============== LEFT: EXPLANATION ============== -->
+        <div class="rule-explanation card">
+            <h2>What's the rule?</h2>
+            <ul class="explanation-list">
+                {% for point in rule.explanation %}
+                <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- ============== RIGHT: DIAGRAM / ANIMATION ============== -->
+        <div class="rule-diagram card">
+            <h2>See it in action</h2>
+
+            {% if rule.id == 'offside' %}
+                <!-- ===== Special interactive offside widget (offside.js) ===== -->
+                <div id="offside-widget" class="offside-widget">
+                    <svg id="offside-pitch" viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet"></svg>
+                    <div class="offside-verdict" id="offsideVerdict">Drag the attacker (red) to test the offside line!</div>
+                    <div class="diagram-controls">
+                        <button class="btn btn-secondary" id="newScenarioBtn">🔀 New Scenario</button>
+                        <button class="btn btn-secondary" id="resetOffsideBtn">↺ Reset Position</button>
+                    </div>
+                    <p class="diagram-hint">The dashed line shows the second-last defender (the offside line). Drag the red attacker left/right — if they're nearer the goal than the line <em>and</em> the ball when it's played, they're offside.</p>
+                </div>
+            {% else %}
+                <!-- ===== Generic animated sequence diagram (animation-engine.js) ===== -->
+                <div id="generic-widget" class="generic-widget">
+                    <svg id="rule-pitch" viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet"></svg>
+                    <div class="animation-caption" id="animationCaption">Press play to watch the animation.</div>
+                    <div class="diagram-controls">
+                        <button class="btn btn-primary" id="playAnimationBtn">▶ Play Animation</button>
+                        <button class="btn btn-secondary" id="replayAnimationBtn">↺ Replay</button>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ============== QUIZ SECTION ============== -->
+    <div class="container">
+        <div class="card quiz-card">
+            <h2>🧠 Quick Quiz</h2>
+            <p class="quiz-intro">Answer these questions to check your understanding of {{ rule.title|lower }}.</p>
+            <div id="quiz-container" data-rule-id="{{ rule.id }}"></div>
+        </div>
+    </div>
+
+    <!-- ============== PREV / NEXT NAVIGATION ============== -->
+    <div class="container">
+        <div class="rule-pager">
+            {% if prev_rule %}
+            <a href="{{ url_for('rule_detail', rule_id=prev_rule.id) }}" class="pager-link pager-prev">
+                ← {{ prev_rule.icon }} {{ prev_rule.title }}
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            {% if next_rule %}
+            <a href="{{ url_for('rule_detail', rule_id=next_rule.id) }}" class="pager-link pager-next">
+                {{ next_rule.icon }} {{ next_rule.title }} →
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!--
+    Embed this rule's animation + quiz data as JSON in the page itself.
+    The JS files below read this instead of us hard-coding rule logic into
+    the templates, which keeps everything reusable for any future rule.
+-->
+<script id="rule-data" type="application/json">
+{
+    "id": {{ rule.id|tojson }},
+    "title": {{ rule.title|tojson }},
+    "animation": {{ rule.animation|tojson }},
+    "quiz": {{ rule.quiz|tojson }}
+}
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pitch-renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% if rule.id == 'offside' %}
+<script src="{{ url_for('static', filename='js/offside.js') }}"></script>
+{% else %}
+<script src="{{ url_for('static', filename='js/animation-engine.js') }}"></script>
+{% endif %}
+{% endblock %}

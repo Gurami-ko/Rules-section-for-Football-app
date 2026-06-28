@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Football Rules Academy — Home{% endblock %}
+
+{% block content %}
+
+<!-- ============== HERO SECTION ============== -->
+<!-- This represents "the main website". The big button below is the
+     "Rules" extension entry point described in the project brief. -->
+<section class="hero">
+    <div class="container hero-inner">
+        <h1 class="hero-title">Welcome to Football Central</h1>
+        <p class="hero-subtitle">
+            Your home for everything football — and a brand-new place to finally
+            understand the rules, with animations, diagrams and interactive quizzes.
+        </p>
+
+        <a href="{{ url_for('rules_list') }}" class="btn btn-primary btn-hero" id="rulesEntryButton">
+            📖 Learn the Rules of Football
+        </a>
+    </div>
+    <div class="hero-pitch-decoration" aria-hidden="true"></div>
+</section>
+
+<!-- ============== FEATURED RULES PREVIEW ============== -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">A taste of what you'll learn</h2>
+        <p class="section-subtitle">Every rule comes with a beginner-friendly explanation, an animated diagram, and a quick quiz.</p>
+
+        <div class="rules-grid">
+            {% for rule in featured_rules %}
+            <a href="{{ url_for('rule_detail', rule_id=rule.id) }}" class="rule-card">
+                <span class="rule-card-icon">{{ rule.icon }}</span>
+                <h3>{{ rule.title }}</h3>
+                <p>{{ rule.short }}</p>
+                <span class="rule-card-link">Learn more →</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="center-cta">
+            <a href="{{ url_for('rules_list') }}" class="btn btn-secondary">See all rules →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============== WHY THIS EXTENSION SECTION ============== -->
+<section class="section section-alt">
+    <div class="container three-col">
+        <div class="feature-block">
+            <div class="feature-icon">🎬</div>
+            <h3>Animated Diagrams</h3>
+            <p>Watch each rule play out on a mini pitch, step by step, instead of reading a wall of text.</p>
+        </div>
+        <div class="feature-block">
+            <div class="feature-icon">🖱️</div>
+            <h3>Drag & Drop Practice</h3>
+            <p>Move players around yourself to test tricky rules like offside, and get instant feedback.</p>
+        </div>
+        <div class="feature-block">
+            <div class="feature-icon">🧠</div>
+            <h3>Quick Quizzes</h3>
+            <p>Lock in what you've learned with a short quiz after every rule.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
